@@ -1,5 +1,7 @@
-dash>=2.14.0
+dash>=4.2.0
+dash-flows
 pandas>=2.0.0
 plotly>=5.17.0
 openpyxl>=3.1.0
 pytest>=7.0.0
+

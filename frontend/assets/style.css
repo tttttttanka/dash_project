@@ -28,6 +28,92 @@ h1, h3 {
     margin-bottom: 30px;
 }
 
+/* Внешний вид панели редактора и области canvas. */
+.workflow-section {
+    padding: 16px;
+    border: 1px solid #b8dfe8;
+    border-radius: 10px;
+    background: #f8fdff;
+}
+
+.workflow-canvas {
+    width: 100%;
+    height: 560px;
+}
+
+.workflow-node {
+    width: 210px;
+    padding: 12px;
+    border: 2px solid;
+    border-radius: 10px;
+}
+
+.workflow-node--print-one {
+    background: #e8f5e9;
+    border-color: #43a047;
+}
+
+.workflow-node--print-ok {
+    background: #fff3e0;
+    border-color: #fb8c00;
+}
+
+.workflow-node--list-parameters {
+    background: #e3f2fd;
+    border-color: #1e88e5;
+}
+
+/* Подсказки, ошибки и вывод, связанные с workflow. */
+.workflow-hint {
+    margin: 0 0 12px;
+    color: #52636a;
+    text-align: center;
+}
+
+.workflow-toolbar {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.workflow-status {
+    min-height: 20px;
+    margin-bottom: 8px;
+    color: #b3261e;
+    text-align: center;
+}
+
+.workflow-run-status:not(:empty) {
+    padding: 8px 12px;
+    border: 1px solid #e6a09b;
+    border-radius: 6px;
+    background: #fff3f2;
+    font-weight: bold;
+}
+
+.workflow-add-one {
+    background-color: #43a047;
+}
+
+.workflow-add-ok {
+    background-color: #fb8c00;
+}
+
+.workflow-add-parameters {
+    background-color: #1e88e5;
+}
+
+.workflow-console {
+    min-height: 48px;
+    max-height: 220px;
+    overflow: auto;
+    white-space: pre-wrap;
+    padding: 12px;
+    border: 1px solid #d5e4e8;
+    border-radius: 6px;
+    background: #f8f9fa;
+    font: 13px Consolas, monospace;
+}
+
 .button-row {
     display: flex;
     gap: 10px;

@@ -1,14 +1,94 @@
 from dash import html, dcc
+from dash_flows import DashFlows
 
 from frontend.komponenty import build_plots_panel, create_history_table, series_data_table
+from backend.zadacha import WORKFLOW_TASKS
+
+
+# Собирает панель управления workflow, canvas и области сообщений/вывода.
+def build_workflow_canvas():
+    return html.Div(
+        className="workflow-section section-block",
+        children=[
+            html.H2("Сценарий работы", className="section-title"),
+            html.P(
+                "Чтобы передать серии в блок, выделите «Показать параметры» "
+                "и нажмите «Загрузить параметры в блок».",
+                className="workflow-hint",
+            ),
+            html.Div(
+                [
+                    html.Button(
+                        WORKFLOW_TASKS["print_one"]["label"],
+                        id="workflow-add-one",
+                        n_clicks=0,
+                        className="btn workflow-add-one",
+                    ),
+                    html.Button(
+                        WORKFLOW_TASKS["print_ok"]["label"],
+                        id="workflow-add-ok",
+                        n_clicks=0,
+                        className="btn workflow-add-ok",
+                    ),
+                    html.Button(
+                        WORKFLOW_TASKS["list_parameters"]["label"],
+                        id="workflow-add-parameters",
+                        n_clicks=0,
+                        className="btn workflow-add-parameters",
+                    ),
+                    html.Button(
+                        "Загрузить параметры в блок",
+                        id="workflow-load-parameters",
+                        n_clicks=0,
+                        className="btn btn-blue",
+                    ),
+                    html.Button(
+                        "Удалить выбранный блок",
+                        id="workflow-delete-selected",
+                        n_clicks=0,
+                        className="btn btn-outline",
+                    ),
+                    html.Button(
+                        "Запустить workflow",
+                        id="workflow-run-button",
+                        n_clicks=0,
+                        className="btn btn-green",
+                    ),
+                ],
+                className="button-row workflow-toolbar",
+            ),
+            html.Div(id="workflow-load-parameters-status", className="workflow-status"),
+            html.Div(
+                id="workflow-run-status",
+                className="workflow-status workflow-run-status",
+                role="alert",
+            ),
+            DashFlows(
+                id="workflow-canvas",
+                nodes=[],
+                edges=[],
+                fitView=True,
+                showControls=True,
+                showMiniMap=True,
+                className="workflow-canvas",
+            ),
+            html.Pre(
+                "Вывод",
+                id="workflow-console",
+                className="workflow-console",
+                role="status",
+            ),
+        ],
+    )
 
 
 def build_layout(base_dir):
-    # Разметка страницы: параметры, серии, лог, история, графики.
+    # Разметка страницы: workflow, параметры, серии, лог, история, графики.
     return html.Div(
         className="app-shell",
         children=[
             html.H1("Расчёт параметров", className="page-title"),
+            build_workflow_canvas(),
             html.Div(
                 [
                     dcc.Upload(
