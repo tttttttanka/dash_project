@@ -1,4 +1,4 @@
-"""Модульные тесты для sluzhby.raschety (mock Task и ускоренный sleep)."""
+"""Модульные тесты фонового запуска расчётов с подменённым решателем."""
 
 import time
 from pathlib import Path
@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from sluzhby import raschety as r
+from backend.services import raschety as r
 
 
 def test_run_calculations_no_data():
@@ -50,8 +50,8 @@ def test_run_calculations_with_mock_task(tmp_path):
     run_calculations строит DataFrame, создаёт FileManager, имена папок через
     series_folder_name_at с микросекундным сдвигом, ensure_series_paths для
     каждой строки. Реальный Task заменён на FakeTask: solve пишет в log.
-    time.sleep обнулён, чтобы тест не ждал. Проверяем список имён папок,
-    что фоновой поток дописал финальную строку в лог последней серии.
+    Проверяем список
+    имён папок и финальную строку фонового лога.
     """
     captured = []
 
@@ -64,9 +64,9 @@ def test_run_calculations_with_mock_task(tmp_path):
             Path(self._log_path).parent.mkdir(parents=True, exist_ok=True)
             Path(self._log_path).write_text("series_done\n", encoding="utf-8")
 
-    row = {"m": 1.0, "g": 9.81, "h": 2.0, "V": 0.5, "T": 20.0, "C": 100.0}
+    row = {"H1": 0.1, "U": 0.01}
 
-    with patch("sluzhby.raschety.Task", FakeTask), patch("sluzhby.raschety.time.sleep", lambda *_args, **_kw: None):
+    with patch("backend.services.raschety.Task", FakeTask):
         names = r.run_calculations([row], str(tmp_path))
 
     assert names is not None and len(names) == 1
@@ -92,9 +92,9 @@ def test_run_calculations_mock_task_logs_error(tmp_path):
         def solve(self):
             raise RuntimeError("boom")
 
-    row = {"m": 1.0, "g": 9.81, "h": 2.0, "V": 0.5, "T": 20.0, "C": 100.0}
+    row = {"H1": 0.1, "U": 0.01}
 
-    with patch("sluzhby.raschety.Task", FailingTask), patch("sluzhby.raschety.time.sleep", lambda *_a, **_k: None):
+    with patch("backend.services.raschety.Task", FailingTask):
         names = r.run_calculations([row], str(tmp_path))
 
     assert names

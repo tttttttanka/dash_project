@@ -1,10 +1,9 @@
-import time
 import threading
 from datetime import datetime
 
 import pandas as pd
 
-from backend.zadacha import Task
+from backend.services.cae_solver import Task
 from backend.services.fayl_menedzher import FileManager
 
 
@@ -32,7 +31,6 @@ def run_calculations(series_data, base_dir):
                 sp = series_paths[j]
                 try:
                     Task(row.to_dict(), j, sp.log_path, sp.results_path).solve()
-                    time.sleep(0.1)
                 except Exception as err:
                     with open(sp.log_path, "a", encoding="utf-8") as f:
                         f.write(f"Ошибка в серии {j + 1}: {err}\n")

@@ -2,7 +2,7 @@
 
 import pytest
 
-from sluzhby import parametry as p
+from backend.services import parametry as p
 
 
 def test_parse_parameters_file_empty():
@@ -21,38 +21,32 @@ def test_parse_parameters_file_skips_comments_and_unknown():
 
     Функция бежит по строкам, режет пробелы, пропускает #..., матчит только
     «имя = число». Имена, которых нет в описании параметров в PARAM_DEFINITIONS,
-    не попадают в результат; известное «m» превращается в запись в parameters.
+    не попадают в результат; известное «H1» превращается в запись в parameters.
     """
     text = """
 # comment
 unknown = 1
-m = 10
+H1 = 0.1
 foo = 2
 """
     out = p.parse_parameters_file(text)
-    assert "m" in out["parameters"]
+    assert "H1" in out["parameters"]
     assert "unknown" not in out["parameters"] and "foo" not in out["parameters"]
 
 
-def test_parse_parameters_file_constants_and_variables():
-    """Проверка: константы попадают в constants с полем value, переменные — в parameters с min/max.
+def test_parse_parameters_file_variables():
+    """Проверка: APDL-переменные попадают в parameters с полями min/max.
 
-    По kind из PARAM_DEFINITIONS: для «constant» в constants кладётся value;
-    для «variable» считаются границы center ± ratio×|center| и поля min, max,
-    steps (по умолчанию для steps — DEFAULT_INTERVALS).
+    Для переменных рассчитываются границы center ± ratio×|center| и поле
+    steps (по умолчанию DEFAULT_INTERVALS).
     """
     text = """
-g = 9.81
-C = 4200
-m = 2.5
-h = 1e2
-V = 3.0
-T = 25
+H1 = 0.1
+U = 0.01
 """
     out = p.parse_parameters_file(text)
-    assert "g" in out["constants"] and out["constants"]["g"]["value"] == pytest.approx(9.81)
-    assert "C" in out["constants"]
-    for key in ("m", "h", "V", "T"):
+    assert out["constants"] == {}
+    for key in ("H1", "U"):
         assert key in out["parameters"]
         assert "min" in out["parameters"][key]
         assert "max" in out["parameters"][key]
@@ -64,9 +58,9 @@ def test_parse_parameters_zero_center_expands_interval():
     Для переменной при mn >= mx код подставляет маленький eps вокруг center,
     чтобы шкала слайдера не была вырожденной.
     """
-    text = "m = 0\n"
+    text = "H1 = 0\n"
     out = p.parse_parameters_file(text)
-    info = out["parameters"]["m"]
+    info = out["parameters"]["H1"]
     assert info["min"] < info["max"]
 
 

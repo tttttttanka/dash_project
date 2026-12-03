@@ -13,42 +13,19 @@ class SeriesLimitExceeded(ValueError):
     pass
 
 DEFAULT_INTERVALS = 0
-DEFAULT_RATIO = 1.0
 
 PARAM_DEFINITIONS = {
-    "m": {
-        "label": "Масса",
-        "unit": "кг",
-        "kind": "variable",
-        "ratio": DEFAULT_RATIO,
-    },
-    "h": {
-        "label": "Высота",
+    "H1": {
+        "label": "Размер стороны H1",
         "unit": "м",
         "kind": "variable",
-        "ratio": DEFAULT_RATIO,
+        "ratio": 0.5,
     },
-    "V": {
-        "label": "Скорость",
-        "unit": "м/с",
+    "U": {
+        "label": "Сжатие U",
+        "unit": "м",
         "kind": "variable",
-        "ratio": DEFAULT_RATIO,
-    },
-    "T": {
-        "label": "Температура",
-        "unit": "°C",
-        "kind": "variable",
-        "ratio": DEFAULT_RATIO,
-    },
-    "g": {
-        "label": "Ускорение свободного падения",
-        "unit": "м/с²",
-        "kind": "constant",
-    },
-    "C": {
-        "label": "Удельная теплоёмкость",
-        "unit": "Дж/(кг·°C)",
-        "kind": "constant",
+        "ratio": 0.5,
     },
 }
 

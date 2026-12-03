@@ -45,7 +45,7 @@ def register_plot_callbacks(app, base_dir):
         else:
             return no_update
         df = load_history_df(base_dir)
-        cols = list(df.columns) if not df.empty else ["m", "g", "h", "V", "T", "C", "E_total", "E_kin", "Q"]
+        cols = list(df.columns) if not df.empty else ["H1", "U", "S"]
         cur = list(specs) if specs else []
         if trig == "add-plot-2d":
             cur.append(
